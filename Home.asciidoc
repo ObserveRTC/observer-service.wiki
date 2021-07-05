@@ -1,0 +1,34 @@
+[plantuml, data-flow, png]
+----
+@startuml
+skinparam handwritten true
+skinparam roundcorner 20
+skinparam monochrome true
+skinparam arrowThickness 2
+skinparam BoxPadding 60
+
+
+
+rectangle Observer #transparent {
+	component sources
+	component evaluators
+	component repositories
+	component sinks
+}
+() kafka as kafka
+() mongo as mongo
+() client as client
+
+kafka -[hidden]-> mongo
+
+client .> [sources] : ClientSample
+
+[sources] -> [evaluators]
+[evaluators] <..> [repositories]
+[evaluators] .> sinks
+[sinks] .> kafka
+[sinks] .> mongo
+
+@enduml
+
+----
